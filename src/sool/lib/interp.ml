@@ -76,7 +76,7 @@ let initialize_class_and_iface_env cs =
         g_class_and_iface_env := (name,ClassD (super,List.flatten fss,ms))::!g_class_and_iface_env;
         initialize_class_env' cs'
       | Interface(name,abs_methods)::cs' -> (* ignore interfaces *)
-        let am_decls = List.map (fun (MethodAbs(mname,_oty, idots)) -> (mname,(List.map fst idots,Int 0,"",[]))) abs_methods
+        let am_decls = List.map (fun (MethodAbs(mname,_ty, idots)) -> (mname,(List.map fst idots,Int 0,"",[]))) abs_methods
         in g_class_and_iface_env := (name,IfaceD am_decls)::!g_class_and_iface_env; 
         initialize_class_env' cs'  
       | Module(_,_,_)::cs' ->
@@ -226,6 +226,8 @@ and
   | BeginEnd(es) -> 
     eval_exprs es >>= fun vs ->
     return (List.hd (List.rev vs))
+  | Unit ->
+    return UnitVal
   (* SOOL operations *)
   | NewObject(c_name,es) ->
     (match List.assoc_opt c_name !g_class_and_iface_env with
