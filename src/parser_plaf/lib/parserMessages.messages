@@ -298,7 +298,7 @@ prog: EMPTYHTBL LPAREN FROM ID TAKE UNPAIR
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: EMPTYHTBL LPAREN HTBLTYPE LPAREN BOOLTYPE UNPAIR
+prog: EMPTYHTBL LPAREN HTBLTYPE LPAREN BOOLTYPE TYPE
 ##
 ## Ends in an error in state: 31.
 ##
@@ -312,7 +312,7 @@ prog: EMPTYHTBL LPAREN HTBLTYPE LPAREN BOOLTYPE UNPAIR
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: EMPTYHTBL LPAREN BOOLTYPE TIMES UNPAIR
+prog: EMPTYLIST LPAREN BOOLTYPE TIMES UNPAIR
 ##
 ## Ends in an error in state: 32.
 ##
@@ -336,7 +336,7 @@ prog: EMPTYHTBL LPAREN HTBLTYPE LPAREN BOOLTYPE COMMA UNPAIR
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: EMPTYHTBL LPAREN HTBLTYPE LPAREN BOOLTYPE COMMA BOOLTYPE UNPAIR
+prog: EMPTYHTBL LPAREN HTBLTYPE LPAREN BOOLTYPE COMMA BOOLTYPE TYPE
 ##
 ## Ends in an error in state: 35.
 ##
@@ -350,7 +350,7 @@ prog: EMPTYHTBL LPAREN HTBLTYPE LPAREN BOOLTYPE COMMA BOOLTYPE UNPAIR
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: EMPTYHTBL LPAREN BOOLTYPE ARROW UNPAIR
+prog: EMPTYLIST LPAREN BOOLTYPE ARROW UNPAIR
 ##
 ## Ends in an error in state: 37.
 ##
@@ -362,7 +362,7 @@ prog: EMPTYHTBL LPAREN BOOLTYPE ARROW UNPAIR
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: EMPTYHTBL LPAREN BOOLTYPE ARROW BOOLTYPE UNPAIR
+prog: EMPTYLIST LPAREN BOOLTYPE ARROW BOOLTYPE UNPAIR
 ##
 ## Ends in an error in state: 38.
 ##
@@ -376,7 +376,7 @@ prog: EMPTYHTBL LPAREN BOOLTYPE ARROW BOOLTYPE UNPAIR
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: EMPTYHTBL LPAREN LANGLE BOOLTYPE UNPAIR
+prog: EMPTYHTBL LPAREN LANGLE BOOLTYPE TYPE
 ##
 ## Ends in an error in state: 39.
 ##
@@ -422,7 +422,7 @@ prog: EMPTYHTBL LPAREN LANGLE BOOLTYPE RPAREN
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: EMPTYHTBL LPAREN LBRACE ID COLON BOOLTYPE UNPAIR
+prog: EMPTYHTBL LPAREN LBRACE ID COLON BOOLTYPE TYPE
 ##
 ## Ends in an error in state: 45.
 ##
@@ -462,7 +462,7 @@ prog: EMPTYHTBL LPAREN LISTTYPE BOOLTYPE UNPAIR
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: EMPTYHTBL LPAREN LPAREN BOOLTYPE UNPAIR
+prog: EMPTYHTBL LPAREN LPAREN BOOLTYPE TYPE
 ##
 ## Ends in an error in state: 53.
 ##
@@ -546,7 +546,7 @@ prog: EMPTYHTBL LPAREN TREETYPE BOOLTYPE UNPAIR
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: MODULE ID INTERFACE LBRACKET TRANSPARENT ID EQUALS BOOLTYPE UNPAIR
+prog: MODULE ID INTERFACE LBRACKET TRANSPARENT ID EQUALS BOOLTYPE TYPE
 ##
 ## Ends in an error in state: 60.
 ##
@@ -596,7 +596,7 @@ prog: MODULE ID INTERFACE LBRACKET ID COLON UNPAIR
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: MODULE ID INTERFACE LBRACKET ID COLON BOOLTYPE UNPAIR
+prog: MODULE ID INTERFACE LBRACKET ID COLON BOOLTYPE TYPE
 ##
 ## Ends in an error in state: 65.
 ##
@@ -694,7 +694,7 @@ prog: MODULE ID INTERFACE LBRACKET RBRACKET BODY LBRACKET TYPE ID EQUALS UNPAIR
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: MODULE ID INTERFACE LBRACKET RBRACKET BODY LBRACKET TYPE ID EQUALS BOOLTYPE UNPAIR
+prog: MODULE ID INTERFACE LBRACKET RBRACKET BODY LBRACKET TYPE ID EQUALS BOOLTYPE TRANSPARENT
 ##
 ## Ends in an error in state: 76.
 ##
@@ -1304,7 +1304,7 @@ prog: PROC LPAREN ID COLON UNPAIR
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: PROC LPAREN ID COLON BOOLTYPE UNPAIR
+prog: PROC LPAREN ID COLON BOOLTYPE TYPE
 ##
 ## Ends in an error in state: 130.
 ##
@@ -2266,7 +2266,7 @@ prog: EMPTYTREE LPAREN UNPAIR
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: EMPTYLIST LPAREN BOOLTYPE UNPAIR
+prog: EMPTYLIST LPAREN BOOLTYPE TYPE
 ##
 ## Ends in an error in state: 213.
 ##
@@ -2402,7 +2402,7 @@ prog: EMPTYHTBL LPAREN UNPAIR
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: EMPTYHTBL LPAREN BOOLTYPE UNPAIR
+prog: EMPTYHTBL LPAREN BOOLTYPE TYPE
 ##
 ## Ends in an error in state: 235.
 ##
@@ -2428,7 +2428,7 @@ prog: EMPTYHTBL LPAREN BOOLTYPE COMMA UNPAIR
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: EMPTYHTBL LPAREN BOOLTYPE COMMA BOOLTYPE UNPAIR
+prog: EMPTYHTBL LPAREN BOOLTYPE COMMA BOOLTYPE TYPE
 ##
 ## Ends in an error in state: 237.
 ##
@@ -2670,7 +2670,7 @@ prog: ABS LPAREN UNITTYPE
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: ABS LPAREN ID UNPAIR
+prog: ABS LPAREN INT UNITTYPE
 ##
 ## Ends in an error in state: 258.
 ##
@@ -2687,12 +2687,6 @@ prog: ABS LPAREN ID UNPAIR
 ##
 ## The known suffix of the stack is as follows:
 ## ABS LPAREN expr
-##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
 ##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
@@ -2768,7 +2762,7 @@ prog: ID DOT ID EQUALSMUTABLE UNITTYPE
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: ID DOT ID EQUALSMUTABLE INT UNITTYPE
+prog: ID DOT ID EQUALSMUTABLE ID EQUALS
 ##
 ## Ends in an error in state: 264.
 ##
@@ -2785,6 +2779,12 @@ prog: ID DOT ID EQUALSMUTABLE INT UNITTYPE
 ##
 ## The known suffix of the stack is as follows:
 ## expr DOT ID EQUALSMUTABLE expr
+##
+## WARNING: This example involves spurious reductions.
+## This implies that, although the LR(1) items shown above provide an
+## accurate view of the past (what has been recognized so far), they
+## may provide an INCOMPLETE view of the future (what was expected next).
+## In state 201, spurious reduction of production expr -> ID
 ##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
@@ -2966,7 +2966,7 @@ prog: ID EQUALS UNITTYPE
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: ID EQUALS ID EQUALS
+prog: ID EQUALS INT UNITTYPE
 ##
 ## Ends in an error in state: 277.
 ##
@@ -2984,16 +2984,10 @@ prog: ID EQUALS ID EQUALS
 ## The known suffix of the stack is as follows:
 ## expr EQUALS expr
 ##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
-##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: ADDQ LPAREN ID UNPAIR
+prog: ADDQ LPAREN INT UNITTYPE
 ##
 ## Ends in an error in state: 278.
 ##
@@ -3011,12 +3005,6 @@ prog: ADDQ LPAREN ID UNPAIR
 ## The known suffix of the stack is as follows:
 ## ADDQ LPAREN expr
 ##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
-##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
@@ -3032,7 +3020,7 @@ prog: ADDQ LPAREN ID COMMA UNITTYPE
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: ADDQ LPAREN ID COMMA ID UNPAIR
+prog: ADDQ LPAREN ID COMMA INT UNITTYPE
 ##
 ## Ends in an error in state: 280.
 ##
@@ -3049,12 +3037,6 @@ prog: ADDQ LPAREN ID COMMA ID UNPAIR
 ##
 ## The known suffix of the stack is as follows:
 ## ADDQ LPAREN expr COMMA expr
-##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
 ##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
@@ -3079,7 +3061,7 @@ prog: AVG LPAREN ID RANGLE
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: LANGLE ID UNPAIR
+prog: LANGLE INT UNITTYPE
 ##
 ## Ends in an error in state: 285.
 ##
@@ -3098,12 +3080,6 @@ prog: LANGLE ID UNPAIR
 ## The known suffix of the stack is as follows:
 ## expr
 ##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
-##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
@@ -3119,7 +3095,7 @@ prog: LANGLE ID COMMA UNITTYPE
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: BEGIN ID UNPAIR
+prog: BEGIN INT UNITTYPE
 ##
 ## Ends in an error in state: 291.
 ##
@@ -3138,12 +3114,6 @@ prog: BEGIN ID UNPAIR
 ## The known suffix of the stack is as follows:
 ## expr
 ##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
-##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
@@ -3159,7 +3129,7 @@ prog: BEGIN ID SEMICOLON UNITTYPE
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: CASE ID UNPAIR
+prog: CASE INT UNITTYPE
 ##
 ## Ends in an error in state: 294.
 ##
@@ -3176,12 +3146,6 @@ prog: CASE ID UNPAIR
 ##
 ## The known suffix of the stack is as follows:
 ## CASE expr
-##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
 ##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
@@ -3277,7 +3241,7 @@ prog: CASE ID OF LBRACE CONSTRUCTOR LPAREN RPAREN ARROW UNITTYPE
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: CASE ID OF LBRACE CONSTRUCTOR LPAREN RPAREN ARROW ID UNPAIR
+prog: CASE ID OF LBRACE CONSTRUCTOR LPAREN RPAREN ARROW INT UNITTYPE
 ##
 ## Ends in an error in state: 302.
 ##
@@ -3295,16 +3259,10 @@ prog: CASE ID OF LBRACE CONSTRUCTOR LPAREN RPAREN ARROW ID UNPAIR
 ## The known suffix of the stack is as follows:
 ## CONSTRUCTOR LPAREN loption(separated_nonempty_list(COMMA,ID)) RPAREN ARROW expr
 ##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
-##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: CASET ID UNPAIR
+prog: CASET INT UNITTYPE
 ##
 ## Ends in an error in state: 307.
 ##
@@ -3321,12 +3279,6 @@ prog: CASET ID UNPAIR
 ##
 ## The known suffix of the stack is as follows:
 ## CASET expr
-##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
 ##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
@@ -3403,7 +3355,7 @@ prog: CASET ID OF LBRACE EMPTYTREE LPAREN RPAREN ARROW UNITTYPE
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: CASET ID OF LBRACE EMPTYTREE LPAREN RPAREN ARROW ID UNPAIR
+prog: CASET ID OF LBRACE EMPTYTREE LPAREN RPAREN ARROW INT UNITTYPE
 ##
 ## Ends in an error in state: 314.
 ##
@@ -3420,12 +3372,6 @@ prog: CASET ID OF LBRACE EMPTYTREE LPAREN RPAREN ARROW ID UNPAIR
 ##
 ## The known suffix of the stack is as follows:
 ## CASET expr OF LBRACE EMPTYTREE LPAREN RPAREN ARROW expr
-##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
 ##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
@@ -3550,7 +3496,7 @@ prog: CASET ID OF LBRACE EMPTYTREE LPAREN RPAREN ARROW ID COMMA NODE LPAREN ID C
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: CASET ID OF LBRACE EMPTYTREE LPAREN RPAREN ARROW ID COMMA NODE LPAREN ID COMMA ID COMMA ID RPAREN ARROW ID UNPAIR
+prog: CASET ID OF LBRACE EMPTYTREE LPAREN RPAREN ARROW ID COMMA NODE LPAREN ID COMMA ID COMMA ID RPAREN ARROW INT UNITTYPE
 ##
 ## Ends in an error in state: 325.
 ##
@@ -3568,16 +3514,10 @@ prog: CASET ID OF LBRACE EMPTYTREE LPAREN RPAREN ARROW ID COMMA NODE LPAREN ID C
 ## The known suffix of the stack is as follows:
 ## CASET expr OF LBRACE EMPTYTREE LPAREN RPAREN ARROW expr COMMA NODE LPAREN ID COMMA ID COMMA ID RPAREN ARROW expr
 ##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
-##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: CAST LPAREN ID UNPAIR
+prog: CAST LPAREN INT UNITTYPE
 ##
 ## Ends in an error in state: 327.
 ##
@@ -3594,12 +3534,6 @@ prog: CAST LPAREN ID UNPAIR
 ##
 ## The known suffix of the stack is as follows:
 ## CAST LPAREN expr
-##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
 ##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
@@ -3628,7 +3562,7 @@ prog: CAST LPAREN ID COMMA ID UNPAIR
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: CONS LPAREN ID UNPAIR
+prog: CONS LPAREN INT UNITTYPE
 ##
 ## Ends in an error in state: 331.
 ##
@@ -3646,12 +3580,6 @@ prog: CONS LPAREN ID UNPAIR
 ## The known suffix of the stack is as follows:
 ## CONS LPAREN expr
 ##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
-##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
@@ -3667,7 +3595,7 @@ prog: CONS LPAREN ID COMMA UNITTYPE
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: CONS LPAREN ID COMMA ID UNPAIR
+prog: CONS LPAREN ID COMMA INT UNITTYPE
 ##
 ## Ends in an error in state: 333.
 ##
@@ -3684,12 +3612,6 @@ prog: CONS LPAREN ID COMMA ID UNPAIR
 ##
 ## The known suffix of the stack is as follows:
 ## CONS LPAREN expr COMMA expr
-##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
 ##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
@@ -3714,7 +3636,7 @@ prog: CONSTRUCTOR LPAREN ID RANGLE
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: DEBUG LPAREN ID UNPAIR
+prog: DEBUG LPAREN INT UNITTYPE
 ##
 ## Ends in an error in state: 337.
 ##
@@ -3732,16 +3654,10 @@ prog: DEBUG LPAREN ID UNPAIR
 ## The known suffix of the stack is as follows:
 ## DEBUG LPAREN expr
 ##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
-##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: DEREF LPAREN ID UNPAIR
+prog: DEREF LPAREN INT UNITTYPE
 ##
 ## Ends in an error in state: 339.
 ##
@@ -3759,16 +3675,10 @@ prog: DEREF LPAREN ID UNPAIR
 ## The known suffix of the stack is as follows:
 ## DEREF LPAREN expr
 ##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
-##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: FST LPAREN ID UNPAIR
+prog: FST LPAREN INT UNITTYPE
 ##
 ## Ends in an error in state: 341.
 ##
@@ -3786,16 +3696,10 @@ prog: FST LPAREN ID UNPAIR
 ## The known suffix of the stack is as follows:
 ## FST LPAREN expr
 ##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
-##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: HD LPAREN ID UNPAIR
+prog: HD LPAREN INT UNITTYPE
 ##
 ## Ends in an error in state: 343.
 ##
@@ -3812,12 +3716,6 @@ prog: HD LPAREN ID UNPAIR
 ##
 ## The known suffix of the stack is as follows:
 ## HD LPAREN expr
-##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
 ##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
@@ -3843,7 +3741,7 @@ prog: ID SET INT UNITTYPE
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: IF ID UNPAIR
+prog: IF INT UNITTYPE
 ##
 ## Ends in an error in state: 346.
 ##
@@ -3861,12 +3759,6 @@ prog: IF ID UNPAIR
 ## The known suffix of the stack is as follows:
 ## IF expr
 ##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
-##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
@@ -3882,7 +3774,7 @@ prog: IF ID THEN UNITTYPE
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: IF ID THEN ID UNPAIR
+prog: IF ID THEN INT UNITTYPE
 ##
 ## Ends in an error in state: 348.
 ##
@@ -3900,12 +3792,6 @@ prog: IF ID THEN ID UNPAIR
 ## The known suffix of the stack is as follows:
 ## IF expr THEN expr
 ##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
-##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
@@ -3921,7 +3807,7 @@ prog: IF ID THEN ID ELSE UNITTYPE
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: IF ID THEN ID ELSE INT UNITTYPE
+prog: IF ID THEN ID ELSE ID EQUALS
 ##
 ## Ends in an error in state: 350.
 ##
@@ -3939,10 +3825,16 @@ prog: IF ID THEN ID ELSE INT UNITTYPE
 ## The known suffix of the stack is as follows:
 ## IF expr THEN expr ELSE expr
 ##
+## WARNING: This example involves spurious reductions.
+## This implies that, although the LR(1) items shown above provide an
+## accurate view of the past (what has been recognized so far), they
+## may provide an INCOMPLETE view of the future (what was expected next).
+## In state 201, spurious reduction of production expr -> ID
+##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: INSERTHTBL LPAREN ID UNPAIR
+prog: INSERTHTBL LPAREN INT UNITTYPE
 ##
 ## Ends in an error in state: 351.
 ##
@@ -3960,12 +3852,6 @@ prog: INSERTHTBL LPAREN ID UNPAIR
 ## The known suffix of the stack is as follows:
 ## INSERTHTBL LPAREN expr
 ##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
-##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
@@ -3981,7 +3867,7 @@ prog: INSERTHTBL LPAREN ID COMMA UNITTYPE
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: INSERTHTBL LPAREN ID COMMA ID UNPAIR
+prog: INSERTHTBL LPAREN ID COMMA INT UNITTYPE
 ##
 ## Ends in an error in state: 353.
 ##
@@ -3999,12 +3885,6 @@ prog: INSERTHTBL LPAREN ID COMMA ID UNPAIR
 ## The known suffix of the stack is as follows:
 ## INSERTHTBL LPAREN expr COMMA expr
 ##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
-##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
@@ -4020,7 +3900,7 @@ prog: INSERTHTBL LPAREN ID COMMA ID COMMA UNITTYPE
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: INSERTHTBL LPAREN ID COMMA ID COMMA ID UNPAIR
+prog: INSERTHTBL LPAREN ID COMMA ID COMMA INT UNITTYPE
 ##
 ## Ends in an error in state: 355.
 ##
@@ -4038,16 +3918,10 @@ prog: INSERTHTBL LPAREN ID COMMA ID COMMA ID UNPAIR
 ## The known suffix of the stack is as follows:
 ## INSERTHTBL LPAREN expr COMMA expr COMMA expr
 ##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
-##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: INSERTSET LPAREN ID UNPAIR
+prog: INSERTSET LPAREN INT UNITTYPE
 ##
 ## Ends in an error in state: 357.
 ##
@@ -4065,12 +3939,6 @@ prog: INSERTSET LPAREN ID UNPAIR
 ## The known suffix of the stack is as follows:
 ## INSERTSET LPAREN expr
 ##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
-##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
@@ -4086,7 +3954,7 @@ prog: INSERTSET LPAREN ID COMMA UNITTYPE
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: INSERTSET LPAREN ID COMMA ID UNPAIR
+prog: INSERTSET LPAREN ID COMMA INT UNITTYPE
 ##
 ## Ends in an error in state: 359.
 ##
@@ -4104,16 +3972,10 @@ prog: INSERTSET LPAREN ID COMMA ID UNPAIR
 ## The known suffix of the stack is as follows:
 ## INSERTSET LPAREN expr COMMA expr
 ##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
-##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: INSTANCEOF LPAREN ID UNPAIR
+prog: INSTANCEOF LPAREN INT UNITTYPE
 ##
 ## Ends in an error in state: 361.
 ##
@@ -4130,12 +3992,6 @@ prog: INSTANCEOF LPAREN ID UNPAIR
 ##
 ## The known suffix of the stack is as follows:
 ## INSTANCEOF LPAREN expr
-##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
 ##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
@@ -4164,7 +4020,7 @@ prog: INSTANCEOF LPAREN ID COMMA ID UNPAIR
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: ISEMPTY LPAREN ID UNPAIR
+prog: ISEMPTY LPAREN INT UNITTYPE
 ##
 ## Ends in an error in state: 365.
 ##
@@ -4182,16 +4038,10 @@ prog: ISEMPTY LPAREN ID UNPAIR
 ## The known suffix of the stack is as follows:
 ## ISEMPTY LPAREN expr
 ##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
-##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: ISMEMBER LPAREN ID UNPAIR
+prog: ISMEMBER LPAREN INT UNITTYPE
 ##
 ## Ends in an error in state: 367.
 ##
@@ -4209,12 +4059,6 @@ prog: ISMEMBER LPAREN ID UNPAIR
 ## The known suffix of the stack is as follows:
 ## ISMEMBER LPAREN expr
 ##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
-##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
@@ -4230,7 +4074,7 @@ prog: ISMEMBER LPAREN ID COMMA UNITTYPE
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: ISMEMBER LPAREN ID COMMA ID UNPAIR
+prog: ISMEMBER LPAREN ID COMMA INT UNITTYPE
 ##
 ## Ends in an error in state: 369.
 ##
@@ -4248,16 +4092,10 @@ prog: ISMEMBER LPAREN ID COMMA ID UNPAIR
 ## The known suffix of the stack is as follows:
 ## ISMEMBER LPAREN expr COMMA expr
 ##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
-##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: ISNUMBER LPAREN ID UNPAIR
+prog: ISNUMBER LPAREN INT UNITTYPE
 ##
 ## Ends in an error in state: 371.
 ##
@@ -4275,16 +4113,10 @@ prog: ISNUMBER LPAREN ID UNPAIR
 ## The known suffix of the stack is as follows:
 ## ISNUMBER LPAREN expr
 ##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
-##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: ISSUBSET LPAREN ID UNPAIR
+prog: ISSUBSET LPAREN INT UNITTYPE
 ##
 ## Ends in an error in state: 373.
 ##
@@ -4302,12 +4134,6 @@ prog: ISSUBSET LPAREN ID UNPAIR
 ## The known suffix of the stack is as follows:
 ## ISSUBSET LPAREN expr
 ##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
-##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
@@ -4323,7 +4149,7 @@ prog: ISSUBSET LPAREN ID COMMA UNITTYPE
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: ISSUBSET LPAREN ID COMMA ID UNPAIR
+prog: ISSUBSET LPAREN ID COMMA INT UNITTYPE
 ##
 ## Ends in an error in state: 375.
 ##
@@ -4341,16 +4167,10 @@ prog: ISSUBSET LPAREN ID COMMA ID UNPAIR
 ## The known suffix of the stack is as follows:
 ## ISSUBSET LPAREN expr COMMA expr
 ##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
-##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: ISZERO LPAREN ID UNPAIR
+prog: ISZERO LPAREN INT UNITTYPE
 ##
 ## Ends in an error in state: 377.
 ##
@@ -4367,12 +4187,6 @@ prog: ISZERO LPAREN ID UNPAIR
 ##
 ## The known suffix of the stack is as follows:
 ## ISZERO LPAREN expr
-##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
 ##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
@@ -4397,7 +4211,7 @@ prog: LANGLE ID RPAREN
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: LBRACE ID EQUALSMUTABLE ID UNPAIR
+prog: LBRACE ID EQUALSMUTABLE INT UNITTYPE
 ##
 ## Ends in an error in state: 381.
 ##
@@ -4415,12 +4229,6 @@ prog: LBRACE ID EQUALSMUTABLE ID UNPAIR
 ## The known suffix of the stack is as follows:
 ## ID EQUALSMUTABLE expr
 ##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
-##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
@@ -4436,7 +4244,7 @@ prog: LBRACE ID EQUALS UNITTYPE
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: LBRACE ID EQUALS ID UNPAIR
+prog: LBRACE ID EQUALS INT UNITTYPE
 ##
 ## Ends in an error in state: 383.
 ##
@@ -4454,12 +4262,6 @@ prog: LBRACE ID EQUALS ID UNPAIR
 ## The known suffix of the stack is as follows:
 ## ID EQUALS expr
 ##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
-##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
@@ -4475,7 +4277,7 @@ prog: LBRACE ID EQUALS ID SEMICOLON UNPAIR
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: LET LANGLE RANGLE EQUALS ID UNPAIR
+prog: LET LANGLE RANGLE EQUALS INT UNITTYPE
 ##
 ## Ends in an error in state: 390.
 ##
@@ -4493,12 +4295,6 @@ prog: LET LANGLE RANGLE EQUALS ID UNPAIR
 ## The known suffix of the stack is as follows:
 ## LET LANGLE loption(separated_nonempty_list(COMMA,ID)) RANGLE EQUALS expr
 ##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
-##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
@@ -4514,7 +4310,7 @@ prog: LET LANGLE RANGLE EQUALS ID IN UNITTYPE
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: LET LANGLE RANGLE EQUALS ID IN INT UNITTYPE
+prog: LET LANGLE RANGLE EQUALS ID IN ID EQUALS
 ##
 ## Ends in an error in state: 392.
 ##
@@ -4531,6 +4327,12 @@ prog: LET LANGLE RANGLE EQUALS ID IN INT UNITTYPE
 ##
 ## The known suffix of the stack is as follows:
 ## LET LANGLE loption(separated_nonempty_list(COMMA,ID)) RANGLE EQUALS expr IN expr
+##
+## WARNING: This example involves spurious reductions.
+## This implies that, although the LR(1) items shown above provide an
+## accurate view of the past (what has been recognized so far), they
+## may provide an INCOMPLETE view of the future (what was expected next).
+## In state 201, spurious reduction of production expr -> ID
 ##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
@@ -4559,7 +4361,7 @@ prog: LET ID EQUALS UNITTYPE
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: LET ID EQUALS ID UNPAIR
+prog: LET ID EQUALS INT UNITTYPE
 ##
 ## Ends in an error in state: 395.
 ##
@@ -4577,12 +4379,6 @@ prog: LET ID EQUALS ID UNPAIR
 ## The known suffix of the stack is as follows:
 ## LET ID EQUALS expr
 ##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
-##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
@@ -4598,7 +4394,7 @@ prog: LET ID EQUALS ID IN UNITTYPE
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: LET ID EQUALS ID IN INT UNITTYPE
+prog: LET ID EQUALS ID IN ID EQUALS
 ##
 ## Ends in an error in state: 397.
 ##
@@ -4616,10 +4412,16 @@ prog: LET ID EQUALS ID IN INT UNITTYPE
 ## The known suffix of the stack is as follows:
 ## LET ID EQUALS expr IN expr
 ##
+## WARNING: This example involves spurious reductions.
+## This implies that, although the LR(1) items shown above provide an
+## accurate view of the past (what has been recognized so far), they
+## may provide an INCOMPLETE view of the future (what was expected next).
+## In state 201, spurious reduction of production expr -> ID
+##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: LETREC ID LPAREN ID RPAREN EQUALS ID UNPAIR
+prog: LETREC ID LPAREN ID RPAREN EQUALS INT UNITTYPE
 ##
 ## Ends in an error in state: 398.
 ##
@@ -4637,12 +4439,6 @@ prog: LETREC ID LPAREN ID RPAREN EQUALS ID UNPAIR
 ## The known suffix of the stack is as follows:
 ## ID LPAREN ID option(type_annotation) RPAREN option(type_annotation) EQUALS expr
 ##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
-##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
@@ -4658,7 +4454,7 @@ prog: LETREC ID LPAREN ID RPAREN EQUALS ID IN UNITTYPE
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: LETREC ID LPAREN ID RPAREN EQUALS ID IN INT UNITTYPE
+prog: LETREC ID LPAREN ID RPAREN EQUALS ID IN ID EQUALS
 ##
 ## Ends in an error in state: 403.
 ##
@@ -4676,10 +4472,16 @@ prog: LETREC ID LPAREN ID RPAREN EQUALS ID IN INT UNITTYPE
 ## The known suffix of the stack is as follows:
 ## LETREC nonempty_list(rdecs) IN expr
 ##
+## WARNING: This example involves spurious reductions.
+## This implies that, although the LR(1) items shown above provide an
+## accurate view of the past (what has been recognized so far), they
+## may provide an INCOMPLETE view of the future (what was expected next).
+## In state 201, spurious reduction of production expr -> ID
+##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: LOOKUPHTBL LPAREN ID UNPAIR
+prog: LOOKUPHTBL LPAREN INT UNITTYPE
 ##
 ## Ends in an error in state: 404.
 ##
@@ -4697,12 +4499,6 @@ prog: LOOKUPHTBL LPAREN ID UNPAIR
 ## The known suffix of the stack is as follows:
 ## LOOKUPHTBL LPAREN expr
 ##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
-##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
@@ -4718,7 +4514,7 @@ prog: LOOKUPHTBL LPAREN ID COMMA UNITTYPE
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: LOOKUPHTBL LPAREN ID COMMA ID UNPAIR
+prog: LOOKUPHTBL LPAREN ID COMMA INT UNITTYPE
 ##
 ## Ends in an error in state: 406.
 ##
@@ -4736,16 +4532,10 @@ prog: LOOKUPHTBL LPAREN ID COMMA ID UNPAIR
 ## The known suffix of the stack is as follows:
 ## LOOKUPHTBL LPAREN expr COMMA expr
 ##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
-##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: LPAREN MINUS ID UNPAIR
+prog: LPAREN MINUS INT UNITTYPE
 ##
 ## Ends in an error in state: 408.
 ##
@@ -4763,16 +4553,10 @@ prog: LPAREN MINUS ID UNPAIR
 ## The known suffix of the stack is as follows:
 ## LPAREN MINUS expr
 ##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
-##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: LPAREN ID THEN
+prog: LPAREN INT UNITTYPE
 ##
 ## Ends in an error in state: 410.
 ##
@@ -4792,12 +4576,6 @@ prog: LPAREN ID THEN
 ## The known suffix of the stack is as follows:
 ## LPAREN expr
 ##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
-##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
@@ -4813,7 +4591,7 @@ prog: LPAREN ID COMMA UNITTYPE
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: LPAREN ID COMMA ID UNPAIR
+prog: LPAREN ID COMMA INT UNITTYPE
 ##
 ## Ends in an error in state: 413.
 ##
@@ -4831,16 +4609,10 @@ prog: LPAREN ID COMMA ID UNPAIR
 ## The known suffix of the stack is as follows:
 ## LPAREN expr COMMA expr
 ##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
-##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: LPAREN ID ID UNPAIR
+prog: LPAREN ID INT UNITTYPE
 ##
 ## Ends in an error in state: 415.
 ##
@@ -4857,12 +4629,6 @@ prog: LPAREN ID ID UNPAIR
 ##
 ## The known suffix of the stack is as follows:
 ## LPAREN expr expr
-##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
 ##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
@@ -4887,7 +4653,7 @@ prog: MAXL LPAREN ID RANGLE
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: MIN LPAREN ID UNPAIR
+prog: MIN LPAREN INT UNITTYPE
 ##
 ## Ends in an error in state: 419.
 ##
@@ -4905,12 +4671,6 @@ prog: MIN LPAREN ID UNPAIR
 ## The known suffix of the stack is as follows:
 ## MIN LPAREN expr
 ##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
-##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
@@ -4926,7 +4686,7 @@ prog: MIN LPAREN ID COMMA UNITTYPE
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: MIN LPAREN ID COMMA ID UNPAIR
+prog: MIN LPAREN ID COMMA INT UNITTYPE
 ##
 ## Ends in an error in state: 421.
 ##
@@ -4943,12 +4703,6 @@ prog: MIN LPAREN ID COMMA ID UNPAIR
 ##
 ## The known suffix of the stack is as follows:
 ## MIN LPAREN expr COMMA expr
-##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
 ##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
@@ -5013,7 +4767,7 @@ prog: NEW ID LPAREN ID RANGLE
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: NEWREF LPAREN ID UNPAIR
+prog: NEWREF LPAREN INT UNITTYPE
 ##
 ## Ends in an error in state: 429.
 ##
@@ -5031,16 +4785,10 @@ prog: NEWREF LPAREN ID UNPAIR
 ## The known suffix of the stack is as follows:
 ## NEWREF LPAREN expr
 ##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
-##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: NODE LPAREN ID UNPAIR
+prog: NODE LPAREN INT UNITTYPE
 ##
 ## Ends in an error in state: 431.
 ##
@@ -5058,12 +4806,6 @@ prog: NODE LPAREN ID UNPAIR
 ## The known suffix of the stack is as follows:
 ## NODE LPAREN expr
 ##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
-##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
@@ -5079,7 +4821,7 @@ prog: NODE LPAREN ID COMMA UNITTYPE
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: NODE LPAREN ID COMMA ID UNPAIR
+prog: NODE LPAREN ID COMMA INT UNITTYPE
 ##
 ## Ends in an error in state: 433.
 ##
@@ -5097,12 +4839,6 @@ prog: NODE LPAREN ID COMMA ID UNPAIR
 ## The known suffix of the stack is as follows:
 ## NODE LPAREN expr COMMA expr
 ##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
-##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
@@ -5118,7 +4854,7 @@ prog: NODE LPAREN ID COMMA ID COMMA UNITTYPE
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: NODE LPAREN ID COMMA ID COMMA ID UNPAIR
+prog: NODE LPAREN ID COMMA ID COMMA INT UNITTYPE
 ##
 ## Ends in an error in state: 435.
 ##
@@ -5136,16 +4872,10 @@ prog: NODE LPAREN ID COMMA ID COMMA ID UNPAIR
 ## The known suffix of the stack is as follows:
 ## NODE LPAREN expr COMMA expr COMMA expr
 ##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
-##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: OPEN ID IN INT UNITTYPE
+prog: OPEN ID IN ID EQUALS
 ##
 ## Ends in an error in state: 437.
 ##
@@ -5163,10 +4893,16 @@ prog: OPEN ID IN INT UNITTYPE
 ## The known suffix of the stack is as follows:
 ## OPEN ID IN expr
 ##
+## WARNING: This example involves spurious reductions.
+## This implies that, although the LR(1) items shown above provide an
+## accurate view of the past (what has been recognized so far), they
+## may provide an INCOMPLETE view of the future (what was expected next).
+## In state 201, spurious reduction of production expr -> ID
+##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: PAIR LPAREN ID UNPAIR
+prog: PAIR LPAREN INT UNITTYPE
 ##
 ## Ends in an error in state: 438.
 ##
@@ -5184,12 +4920,6 @@ prog: PAIR LPAREN ID UNPAIR
 ## The known suffix of the stack is as follows:
 ## PAIR LPAREN expr
 ##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
-##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
@@ -5205,7 +4935,7 @@ prog: PAIR LPAREN ID COMMA UNITTYPE
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: PAIR LPAREN ID COMMA ID UNPAIR
+prog: PAIR LPAREN ID COMMA INT UNITTYPE
 ##
 ## Ends in an error in state: 440.
 ##
@@ -5223,16 +4953,10 @@ prog: PAIR LPAREN ID COMMA ID UNPAIR
 ## The known suffix of the stack is as follows:
 ## PAIR LPAREN expr COMMA expr
 ##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
-##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: POP LPAREN ID UNPAIR
+prog: POP LPAREN INT UNITTYPE
 ##
 ## Ends in an error in state: 442.
 ##
@@ -5250,16 +4974,10 @@ prog: POP LPAREN ID UNPAIR
 ## The known suffix of the stack is as follows:
 ## POP LPAREN expr
 ##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
-##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: PROC LPAREN ID RPAREN LBRACE ID UNPAIR
+prog: PROC LPAREN ID RPAREN LBRACE INT UNITTYPE
 ##
 ## Ends in an error in state: 444.
 ##
@@ -5276,12 +4994,6 @@ prog: PROC LPAREN ID RPAREN LBRACE ID UNPAIR
 ##
 ## The known suffix of the stack is as follows:
 ## PROC LPAREN ID option(type_annotation) RPAREN LBRACE expr
-##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
 ##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
@@ -5306,7 +5018,7 @@ prog: PROD LPAREN ID RANGLE
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: PUSH LPAREN ID UNPAIR
+prog: PUSH LPAREN INT UNITTYPE
 ##
 ## Ends in an error in state: 448.
 ##
@@ -5324,12 +5036,6 @@ prog: PUSH LPAREN ID UNPAIR
 ## The known suffix of the stack is as follows:
 ## PUSH LPAREN expr
 ##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
-##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
@@ -5345,7 +5051,7 @@ prog: PUSH LPAREN ID COMMA UNITTYPE
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: PUSH LPAREN ID COMMA ID UNPAIR
+prog: PUSH LPAREN ID COMMA INT UNITTYPE
 ##
 ## Ends in an error in state: 450.
 ##
@@ -5363,16 +5069,10 @@ prog: PUSH LPAREN ID COMMA ID UNPAIR
 ## The known suffix of the stack is as follows:
 ## PUSH LPAREN expr COMMA expr
 ##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
-##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: REMOVEHTBL LPAREN ID UNPAIR
+prog: REMOVEHTBL LPAREN INT UNITTYPE
 ##
 ## Ends in an error in state: 452.
 ##
@@ -5390,12 +5090,6 @@ prog: REMOVEHTBL LPAREN ID UNPAIR
 ## The known suffix of the stack is as follows:
 ## REMOVEHTBL LPAREN expr
 ##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
-##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
@@ -5411,7 +5105,7 @@ prog: REMOVEHTBL LPAREN ID COMMA UNITTYPE
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: REMOVEHTBL LPAREN ID COMMA ID UNPAIR
+prog: REMOVEHTBL LPAREN ID COMMA INT UNITTYPE
 ##
 ## Ends in an error in state: 454.
 ##
@@ -5429,16 +5123,10 @@ prog: REMOVEHTBL LPAREN ID COMMA ID UNPAIR
 ## The known suffix of the stack is as follows:
 ## REMOVEHTBL LPAREN expr COMMA expr
 ##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
-##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: REMOVEQ LPAREN ID UNPAIR
+prog: REMOVEQ LPAREN INT UNITTYPE
 ##
 ## Ends in an error in state: 456.
 ##
@@ -5456,16 +5144,10 @@ prog: REMOVEQ LPAREN ID UNPAIR
 ## The known suffix of the stack is as follows:
 ## REMOVEQ LPAREN expr
 ##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
-##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: SEND ID UNPAIR
+prog: SEND INT UNITTYPE
 ##
 ## Ends in an error in state: 458.
 ##
@@ -5482,12 +5164,6 @@ prog: SEND ID UNPAIR
 ##
 ## The known suffix of the stack is as follows:
 ## SEND expr
-##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
 ##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
@@ -5536,7 +5212,7 @@ prog: SEND ID ID LPAREN ID RANGLE
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: SETREF LPAREN ID UNPAIR
+prog: SETREF LPAREN INT UNITTYPE
 ##
 ## Ends in an error in state: 463.
 ##
@@ -5554,12 +5230,6 @@ prog: SETREF LPAREN ID UNPAIR
 ## The known suffix of the stack is as follows:
 ## SETREF LPAREN expr
 ##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
-##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
@@ -5575,7 +5245,7 @@ prog: SETREF LPAREN ID COMMA UNITTYPE
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: SETREF LPAREN ID COMMA ID UNPAIR
+prog: SETREF LPAREN ID COMMA INT UNITTYPE
 ##
 ## Ends in an error in state: 465.
 ##
@@ -5593,16 +5263,10 @@ prog: SETREF LPAREN ID COMMA ID UNPAIR
 ## The known suffix of the stack is as follows:
 ## SETREF LPAREN expr COMMA expr
 ##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
-##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: SIZE LPAREN ID UNPAIR
+prog: SIZE LPAREN INT UNITTYPE
 ##
 ## Ends in an error in state: 467.
 ##
@@ -5620,16 +5284,10 @@ prog: SIZE LPAREN ID UNPAIR
 ## The known suffix of the stack is as follows:
 ## SIZE LPAREN expr
 ##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
-##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: SND LPAREN ID UNPAIR
+prog: SND LPAREN INT UNITTYPE
 ##
 ## Ends in an error in state: 469.
 ##
@@ -5646,12 +5304,6 @@ prog: SND LPAREN ID UNPAIR
 ##
 ## The known suffix of the stack is as follows:
 ## SND LPAREN expr
-##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
 ##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
@@ -5696,7 +5348,7 @@ prog: SUPER ID LPAREN ID RANGLE
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: TL LPAREN ID UNPAIR
+prog: TL LPAREN INT UNITTYPE
 ##
 ## Ends in an error in state: 475.
 ##
@@ -5714,16 +5366,10 @@ prog: TL LPAREN ID UNPAIR
 ## The known suffix of the stack is as follows:
 ## TL LPAREN expr
 ##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
-##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: TOP LPAREN ID UNPAIR
+prog: TOP LPAREN INT UNITTYPE
 ##
 ## Ends in an error in state: 477.
 ##
@@ -5741,16 +5387,10 @@ prog: TOP LPAREN ID UNPAIR
 ## The known suffix of the stack is as follows:
 ## TOP LPAREN expr
 ##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
-##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: TOPQ LPAREN ID UNPAIR
+prog: TOPQ LPAREN INT UNITTYPE
 ##
 ## Ends in an error in state: 479.
 ##
@@ -5768,16 +5408,10 @@ prog: TOPQ LPAREN ID UNPAIR
 ## The known suffix of the stack is as follows:
 ## TOPQ LPAREN expr
 ##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
-##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: UNIONSET LPAREN ID UNPAIR
+prog: UNIONSET LPAREN INT UNITTYPE
 ##
 ## Ends in an error in state: 481.
 ##
@@ -5795,12 +5429,6 @@ prog: UNIONSET LPAREN ID UNPAIR
 ## The known suffix of the stack is as follows:
 ## UNIONSET LPAREN expr
 ##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
-##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
@@ -5816,7 +5444,7 @@ prog: UNIONSET LPAREN ID COMMA UNITTYPE
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: UNIONSET LPAREN ID COMMA ID UNPAIR
+prog: UNIONSET LPAREN ID COMMA INT UNITTYPE
 ##
 ## Ends in an error in state: 483.
 ##
@@ -5834,16 +5462,10 @@ prog: UNIONSET LPAREN ID COMMA ID UNPAIR
 ## The known suffix of the stack is as follows:
 ## UNIONSET LPAREN expr COMMA expr
 ##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
-##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: UNPAIR LPAREN ID COMMA ID RPAREN EQUALS ID UNPAIR
+prog: UNPAIR LPAREN ID COMMA ID RPAREN EQUALS INT UNITTYPE
 ##
 ## Ends in an error in state: 485.
 ##
@@ -5861,12 +5483,6 @@ prog: UNPAIR LPAREN ID COMMA ID RPAREN EQUALS ID UNPAIR
 ## The known suffix of the stack is as follows:
 ## UNPAIR LPAREN ID COMMA ID RPAREN EQUALS expr
 ##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
-##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
@@ -5882,7 +5498,7 @@ prog: UNPAIR LPAREN ID COMMA ID RPAREN EQUALS ID IN UNITTYPE
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: UNPAIR LPAREN ID COMMA ID RPAREN EQUALS ID IN INT UNITTYPE
+prog: UNPAIR LPAREN ID COMMA ID RPAREN EQUALS ID IN ID EQUALS
 ##
 ## Ends in an error in state: 487.
 ##
@@ -5900,10 +5516,16 @@ prog: UNPAIR LPAREN ID COMMA ID RPAREN EQUALS ID IN INT UNITTYPE
 ## The known suffix of the stack is as follows:
 ## UNPAIR LPAREN ID COMMA ID RPAREN EQUALS expr IN expr
 ##
+## WARNING: This example involves spurious reductions.
+## This implies that, although the LR(1) items shown above provide an
+## accurate view of the past (what has been recognized so far), they
+## may provide an INCOMPLETE view of the future (what was expected next).
+## In state 201, spurious reduction of production expr -> ID
+##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: MODULE ID INTERFACE LBRACKET RBRACKET BODY LBRACKET ID EQUALS ID UNPAIR
+prog: MODULE ID INTERFACE LBRACKET RBRACKET BODY LBRACKET ID EQUALS INT UNITTYPE
 ##
 ## Ends in an error in state: 488.
 ##
@@ -5920,12 +5542,6 @@ prog: MODULE ID INTERFACE LBRACKET RBRACKET BODY LBRACKET ID EQUALS ID UNPAIR
 ##
 ## The known suffix of the stack is as follows:
 ## ID EQUALS expr
-##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
 ##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
@@ -5978,7 +5594,7 @@ prog: INTERFACE ID LBRACE METHOD UNPAIR
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: INTERFACE ID LBRACE METHOD BOOLTYPE UNPAIR
+prog: INTERFACE ID LBRACE METHOD BOOLTYPE TYPE
 ##
 ## Ends in an error in state: 498.
 ##
@@ -6183,7 +5799,7 @@ prog: CLASS ID EXTENDS ID LBRACE FIELD ID UNPAIR
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: CLASS ID EXTENDS ID LBRACE FIELD BOOLTYPE UNPAIR
+prog: CLASS ID EXTENDS ID LBRACE FIELD BOOLTYPE TYPE
 ##
 ## Ends in an error in state: 523.
 ##
@@ -6271,7 +5887,7 @@ prog: CLASS ID EXTENDS ID LBRACE METHOD ID LPAREN RPAREN LBRACE UNITTYPE
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: CLASS ID EXTENDS ID LBRACE METHOD ID LPAREN RPAREN LBRACE ID UNPAIR
+prog: CLASS ID EXTENDS ID LBRACE METHOD ID LPAREN RPAREN LBRACE INT UNITTYPE
 ##
 ## Ends in an error in state: 534.
 ##
@@ -6289,16 +5905,10 @@ prog: CLASS ID EXTENDS ID LBRACE METHOD ID LPAREN RPAREN LBRACE ID UNPAIR
 ## The known suffix of the stack is as follows:
 ## METHOD ID LPAREN loption(separated_nonempty_list(COMMA,formal_par)) RPAREN LBRACE expr
 ##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
-##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: CLASS ID EXTENDS ID LBRACE METHOD BOOLTYPE UNPAIR
+prog: CLASS ID EXTENDS ID LBRACE METHOD BOOLTYPE TYPE
 ##
 ## Ends in an error in state: 536.
 ##
@@ -6360,7 +5970,7 @@ prog: CLASS ID EXTENDS ID LBRACE METHOD ID ID LPAREN RPAREN LBRACE UNITTYPE
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: CLASS ID EXTENDS ID LBRACE METHOD ID ID LPAREN RPAREN LBRACE ID UNPAIR
+prog: CLASS ID EXTENDS ID LBRACE METHOD ID ID LPAREN RPAREN LBRACE INT UNITTYPE
 ##
 ## Ends in an error in state: 542.
 ##
@@ -6378,12 +5988,6 @@ prog: CLASS ID EXTENDS ID LBRACE METHOD ID ID LPAREN RPAREN LBRACE ID UNPAIR
 ## The known suffix of the stack is as follows:
 ## METHOD texpr ID LPAREN loption(separated_nonempty_list(COMMA,formal_par)) RPAREN LBRACE expr
 ##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
-##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
@@ -6399,7 +6003,7 @@ prog: CLASS ID EXTENDS ID LBRACE METHOD ID LPAREN RPAREN LBRACE ID RBRACE UNPAIR
 
 <YOUR SYNTAX ERROR MESSAGE HERE>
 
-prog: ID UNPAIR
+prog: INT UNITTYPE
 ##
 ## Ends in an error in state: 551.
 ##
@@ -6416,12 +6020,6 @@ prog: ID UNPAIR
 ##
 ## The known suffix of the stack is as follows:
 ## list(iface_or_class_or_module_decl) expr
-##
-## WARNING: This example involves spurious reductions.
-## This implies that, although the LR(1) items shown above provide an
-## accurate view of the past (what has been recognized so far), they
-## may provide an INCOMPLETE view of the future (what was expected next).
-## In state 201, spurious reduction of production expr -> ID
 ##
 
 <YOUR SYNTAX ERROR MESSAGE HERE>

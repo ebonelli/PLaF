@@ -320,8 +320,8 @@ method_decl:
        { Method(id,Some retType,params,e) }
                 
 abstract_method_decl:
-| METHOD; retType=texpr; id=ID; LPAREN; params = separated_list(COMMA, formal_par); RPAREN
-         { MethodAbs(id,retType,params) }
+| METHOD; t = texpr; id=ID; LPAREN; params = separated_list(COMMA, formal_par); RPAREN
+         { MethodAbs(id,t,params) }
                   
 formal_par:
 | id=ID; t = option(type_annotation) { (id, t) }

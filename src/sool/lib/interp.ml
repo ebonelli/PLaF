@@ -8,62 +8,80 @@ type method_decl = string list*expr*string*string list
 
 type method_env = (string*method_decl) list
 
-type class_decl = string*string list*method_env
+type decl = 
+  | ClassD of string*string list*method_env 
+  | IfaceD of method_env
 
-type class_env = ((string*class_decl) list)
+type decl_env = (string*decl) list
 
 (* Global holding the store *)
 let g_store = Store.empty_store 20 (NumVal 0)
 
 (* Global holding class declarations *)
-let g_class_env : class_env ref = ref []
+let g_class_and_iface_env : decl_env ref = ref [("object",ClassD ("",[],[]))]
 
-
-
+(* Predicate to determine if a class name is defined *)
+let rec class_defined c_name cs =
+  match c_name,cs with
+  | "object",_ -> true
+  | _,[] -> false
+  | _,Class (name,_super,_impl,_fields,_methods)::cs'  ->
+    c_name=name || class_defined c_name cs'
+  | _,Interface(_,_)::cs' -> 
+    class_defined c_name cs'
+  | _, Module(_,_,_)::cs' ->
+    class_defined c_name cs'
+  
+ 
 (* Initialize contents of g_class_env variable  *)
 
-let initialize_class_env cs =      
- (* Return all visible fields from class c_name 
-  * Note: Should produce an error if the super class does not exist,
- this is pending  *)
+let initialize_class_and_iface_env cs =      
+  (* Return all visible fields from class c_name *)
   let rec get_fields =
-    fun cs c_name class_decls ->
+    fun c_name class_decls ->
       match class_decls with
-      | [] -> []
+      | [] -> returnE []
       | Class (name,super,_impl,fields,_methods)::_ when name=c_name ->
-        List.map fst fields :: get_fields cs super cs
+        if class_defined super cs
+        then get_fields super cs >>? fun fs ->
+          returnE (List.map fst fields :: fs)
+        else errorE ("get_fields: class "^super^" not defined") 
       | Class (_,_,_,_,_)::cs'  | Interface(_,_)::cs' | Module(_,_,_)::cs' ->
-        get_fields cs c_name cs'
+        get_fields c_name cs'
   in  
-  (* Return all visible methods from class c_name 
-   * Note: Should produce an error if the super class does not exist,
-     this is pending   *)
-  let rec get_methods cs c_name fss = function
-    | [] -> []
+  (* Return all visible methods from class c_name *)
+  let rec get_methods c_name fss = function
+    | [] -> returnE []
     | Class (name,super,_impl,_fields,methods)::_  when name=c_name ->
-      (List.map (fun (Method(n,_ret_type,pars,body))
+       if class_defined super cs
+       then get_methods super (List.tl fss) cs >>? fun ms ->
+      returnE @@ (List.map (fun (Method(n,_ret_type,pars,body))
                   -> (n,(List.map fst pars,body,super,List.flatten fss)))
-         methods) @ get_methods cs super (List.tl fss) cs
+                    methods) @ ms
+       else errorE ("get_methods: class "^super^" not defined") 
     | Class (_,_,_,_,_)::cs'  | Interface(_,_)::cs' | Module(_,_,_)::cs'
-      -> get_methods cs c_name fss cs'
+      -> get_methods c_name fss cs'
   in
   (* Build class environment *)
-  let rec initialize_class_env' cs = function
-      | [] -> ()
+  let rec initialize_class_env' = function
+      | [] -> returnE ()
       | Class (name,super,_impl,fields,methods)::cs'  ->
-        let fss = (List.map fst fields) :: get_fields cs super cs
-        in let ms = (List.map (fun (Method(n,_ret_type,pars,body))
+        get_fields super cs >>? fun super_fs ->
+        let fss = (List.map fst fields) :: super_fs
+        in get_methods super (List.tl fss) cs >>? fun super_ms ->        
+        let ms = (List.map (fun (Method(n,_ret_type,pars,body))
                                 -> (n,(List.map fst pars,body,super,List.flatten fss)))
-                       methods) @ get_methods cs super (List.tl fss) cs
+                       methods) @ super_ms
         in
-        g_class_env := (name,(super,List.flatten fss,ms))::!g_class_env;
-        initialize_class_env' cs cs'
-      | Interface(_,_)::cs' ->
-        initialize_class_env' cs cs'
+        g_class_and_iface_env := (name,ClassD (super,List.flatten fss,ms))::!g_class_and_iface_env;
+        initialize_class_env' cs'
+      | Interface(name,abs_methods)::cs' -> (* ignore interfaces *)
+        let am_decls = List.map (fun (MethodAbs(mname,_oty, idots)) -> (mname,(List.map fst idots,Int 0,"",[]))) abs_methods
+        in g_class_and_iface_env := (name,IfaceD am_decls)::!g_class_and_iface_env; 
+        initialize_class_env' cs'  
       | Module(_,_,_)::cs' ->
-        initialize_class_env' cs cs' 
-  in g_class_env := [("object",("",[],[]))];
-  initialize_class_env' cs cs
+        initialize_class_env' cs' 
+  in initialize_class_env' cs
 
 let slice fs env =
   (* return env >>+ string_of_env >>= fun senv -> *)
@@ -91,11 +109,12 @@ let new_env : string list -> env ea_result  =
       new_env' ids
   in return EmptyEnv >>+ new_env' fs    
 
-let lookup_method : string -> string -> class_env -> method_decl option =
+let lookup_method : string -> string -> decl_env -> method_decl option =
   fun c_name m_name c_env ->
   match List.assoc_opt c_name c_env with
   | None -> None
-  | Some (_super,_fs,ms) -> List.assoc_opt m_name ms
+  | Some (ClassD (_super,_fs,ms)) -> List.assoc_opt m_name ms
+  | Some (IfaceD _) -> assert false
 
 let rec apply_method : string -> exp_val -> exp_val list ->
   method_decl -> exp_val ea_result =
@@ -209,10 +228,11 @@ and
     return (List.hd (List.rev vs))
   (* SOOL operations *)
   | NewObject(c_name,es) ->
-    eval_exprs es >>= fun args ->
-    (match List.assoc_opt c_name !g_class_env with
+    (match List.assoc_opt c_name !g_class_and_iface_env with
      | None -> error ("NewObject: lookup_class: class "^c_name^" not found")
-     | Some (_super,fields,methods) -> 
+     | Some (IfaceD _) -> error ("NewObject: cannot instantiate interfaces")  
+     | Some (ClassD (_super,fields,methods)) -> 
+       eval_exprs es >>= fun args ->
        new_env fields >>= fun env ->
        let self = ObjectVal(c_name,env)
        in (match List.assoc_opt "initialize" methods with
@@ -223,7 +243,7 @@ and
     eval_expr e >>= fun self ->
     obj_of_objectVal self >>= fun (c_name,_) ->
     eval_exprs es >>= fun args ->
-    (match lookup_method c_name m_name !g_class_env with
+    (match lookup_method c_name m_name !g_class_and_iface_env with
      | None -> error "Method not found"
      | Some m -> apply_method m_name self args m)
   | Self ->
@@ -233,7 +253,7 @@ and
     eval_expr (Var "_super") >>=
     string_of_stringVal >>= fun c_name ->
     eval_expr (Var "_self") >>= fun self ->
-    (match lookup_method c_name m_name !g_class_env with
+    (match lookup_method c_name m_name !g_class_and_iface_env with
      | None -> error "Method not found"
      | Some m -> apply_method m_name self args m)
   (* List operations* *)
@@ -274,18 +294,15 @@ and
     eval_exprs t >>= fun evs ->
     return (ev::evs)
 and
-  eval_prog : prog -> exp_val ea_result =
+  eval_prog : prog -> exp_val result =
   fun (AProg(cs, e)) ->
-  initialize_class_env cs;   (* Step 1 *) 
-  eval_expr e                (* Step 2 *)
-
+  initialize_class_and_iface_env cs >>? fun _ ->  (* Step 1 *) 
+  eval_expr e EmptyEnv                  (* Step 2 *)
 
 (** [interp s] evaluates program [s] *)
 let interp (s: string) : exp_val result = 
-  let c = s |> parse |> eval_prog in
-  c EmptyEnv
+  s |> parse |> eval_prog 
 
 (** [interpf file_name] evaluates program in file [file_name] *)
 let interpf (file_name: string) : exp_val result = 
-  let c = file_name |> parsef |> eval_prog in
-  run c
+  file_name |> parsef |> eval_prog
